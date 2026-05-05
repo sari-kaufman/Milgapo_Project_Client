@@ -1,0 +1,598 @@
+/* ודא שמשתנים גלובליים מוגדרים או מועתקים מה-Auth.css/Home.css */
+:root {
+    --logo-background-color: #384252; 
+    --accent-v2: #00bcd4; 
+    --text-primary-dark: #2c3e50; 
+    --text-secondary-dark: #666666;
+    --card-bg-light: #ffffff;
+    --border-color-light: #e0e0e0;
+    --input-focus-border: #999999; 
+    --input-border-width: 2px;
+    --ghost-border-dark: #333333; 
+}
+/* ------------------------------------------- */
+/* 1. הרקע הכללי וה-Overlay (חובה לכסות את כל הדף) */
+/* ------------------------------------------- */
+.contenerForm { /* הקלאס החיצוני מ-Father.jsx */
+    background-color: var(--logo-background-color);
+    min-height: 100vh !important; /* מכריח גובה מסך מלא */
+    width: 100% !important;
+    padding: 130px 0 20px 0 !important; /* רווח אנכי כדי לחשוף את הרקע */
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start !important; 
+    align-items: center !important; 
+    
+    font-family: 'Assistant', 'Heebo', sans-serif;
+    direction: rtl;
+    position: relative; 
+    
+    background-image: url('../pic/Logo4.png'); 
+    background-repeat: repeat; 
+    background-size: 150px; 
+}
+
+/* שכבת Overlay שקופה ובהירה */
+.contenerForm::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.9) !important;
+    z-index: 1; 
+}
+
+/* ------------------------------------------- */
+/* 2. הכרטיס הראשי לטופס - קומפקטי ומרחף */
+/* ------------------------------------------- */
+.contenerForm > div {
+    max-width: 750px !important; 
+    width: 90% !important;
+    padding-top: 130px !important;
+    background-color: rgba(255, 255, 255, 0.98) !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3) !important; 
+    border-radius: 20px;
+    position: relative;
+    z-index: 2;
+    margin: 20px 0 !important; 
+    padding: 30px 40px !important;
+}
+
+/* מאחד את הילדים לכרטיס אחד גדול עם ריפוד פנימי */
+.contenerForm .selectForm, 
+.contenerForm .btn-navigation-group,
+.contenerForm .currentChild {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 10px 0 !important;
+}
+
+/* ------------------------------------------- */
+/* 3. ניווט שלבים (Progress Bar) */
+/* ------------------------------------------- */
+.selectForm { 
+    display: flex;
+    justify-content: space-between !important;
+    align-items: center;
+    position: relative;
+    padding-bottom: 40px !important;
+    margin-bottom: 40px !important;
+    border-bottom: 2px solid var(--border-color-light) !important; 
+}
+
+/* קו ה-Progress Bar */
+.selectForm::before {
+    content: '';
+    position: absolute;
+    top: 50%; 
+    transform: translateY(-50%);
+    left: 10%;
+    right: 10%;
+    height: 3px;
+    background-color: var(--text-primary-dark) !important;
+    z-index: 5;
+}
+
+.selectForm .select { /* כפתורי השלבים 1, 2, 3... */
+    width: 50px !important;
+    height: 50px !important;
+    border-radius: 50%;
+    background-color: #f5f5f5 !important;
+    border: var(--input-border-width) solid var(--strong-input-border) !important;
+    color: var(--text-primary-dark) !important; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1.2em;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    z-index: 10;
+    position: relative; 
+}
+
+/* *** הדגשת העיגול הנוכחי (active) *** */
+.selectForm .select.active {
+    /* צבע מלא בטורקיז */
+    background-color: var(--accent-v2) !important;
+    /* גבול כפול ועבה בצבע כהה/שחור */
+    border: 4px solid var(--text-primary-dark) !important; 
+    color: white !important; /* טקסט לבן לניגודיות */
+    transform: scale(1.15) !important; /* אפקט קפיצה קטן */
+    box-shadow: 0 0 15px rgba(0, 188, 212, 0.8) !important;
+}
+
+/* אפשרות נוספת למקרה שהשלב נבחר באמצעות פוקוס */
+.selectForm .select:focus { 
+    background-color: var(--accent-v2) !important;
+    border: 4px solid var(--text-primary-dark) !important; 
+    color: white !important; 
+    transform: scale(1.15) !important; 
+    box-shadow: 0 0 15px rgba(0, 188, 212, 0.8) !important;
+}
+
+/* ------------------------------------------- */
+/* 4. סגנון טופס כללי (הדגשת Input) */
+/* ------------------------------------------- */
+.currentChild {
+    padding: 20px 0 !important;
+}
+
+.currentChild form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important; 
+    gap: 30px !important;
+}
+
+.currentChild h2 {
+    grid-column: 1 / -1; 
+    text-align: right;
+    font-size: 2.2em;
+    color: var(--text-primary-dark);
+    margin-bottom: 20px;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+    padding-bottom: 10px;
+}
+
+.currentChild input, 
+.currentChild select {
+    width: 100% !important;
+    padding: 12px 15px !important;
+    font-size: 1.1em !important;
+
+    /* חיזוק מסגרת ה-Input */
+    border: var(--input-border-width) solid var(--text-primary-dark) !important; 
+    
+    background-color: white !important;
+    
+    border-radius: 8px !important; 
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+    margin-bottom: 10px !important;
+    text-align: right;
+}
+
+.currentChild input:focus,
+.currentChild select:focus {
+    border-color: var(--accent-v2) !important;
+    box-shadow: 0 0 8px rgba(0, 188, 212, 0.7) !important;
+    outline: none;
+}
+
+/* כפתור אישור הנתונים (בתוך כל שלב) */
+.currentChild form button[type="submit"] {
+    grid-column: 1 / -1;
+    width: 300px !important;
+    margin-right: auto !important;
+    margin-left: auto !important;
+    
+    /* *** שינוי: כפתור Ghost בתוך הטופס *** */
+    background-color: transparent !important; 
+    color: var(--text-primary-dark) !important;
+    border: 2px solid var(--ghost-border-dark) !important; 
+    
+    padding: 10px 20px !important;
+    border-radius: 50px !important;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.currentChild form button[type="submit"]:hover {
+    background-color: var(--ghost-border-dark) !important;
+    color: white !important;
+}
+
+/* ------------------------------------------- */
+/* 5. כפתורי ניווט חזור/הבא - מעוצב ככפתור כניסה (כפי ששלחת) */
+/* ------------------------------------------- */
+.btn-navigation-group {
+    display: flex;
+    justify-content: space-between !important;
+    padding: 20px 0 10px !important;
+    border-top: 1px solid var(--border-color-light) !important;
+}
+
+.btn-navigation-group .btn { 
+    padding: 15px 35px !important; 
+    font-size: 1.2em !important;
+    font-weight: 700 !important;
+    border: none !important;
+    border-radius: 50px !important; 
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* כפתור ראשי (הבא/אחרון) - סגנון auth-button */
+.btn-navigation-group .btn:last-child {
+    background: var(--accent-v2) !important; 
+    color: white !important;
+    box-shadow: 0 10px 20px rgba(0, 188, 212, 0.4) !important; 
+}
+
+.btn-navigation-group .btn:last-child:hover:not(:disabled) {
+    background: #00a4b8 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(0, 188, 212, 0.6) !important;
+}
+
+/* כפתור משני (חזור/ראשון) - גרסה עגולה ונקייה */
+.btn-navigation-group .btn:first-child {
+    background-color: #f0f0f0 !important;
+    color: var(--text-primary-dark) !important;
+    border: 1px solid var(--border-color-light) !important;
+    box-shadow: none !important; 
+}
+
+.btn-navigation-group .btn:first-child:hover:not(:disabled) {
+    background-color: #e0e0e0 !important;
+}
+
+/* ------------------------------------------- */
+/* 7. סגנונות שלב 5: הצהרה ושליחה (Send.jsx) - כפתורים שקופים */
+/* ------------------------------------------- */
+
+.confirm-statement {
+    margin: 40px 0;
+    padding: 15px;
+    /* המסגרת והרקע של הקופסה נשארים נקיים */
+    border: 1px solid var(--accent-v2);
+    background-color: rgba(0, 188, 212, 0.05); 
+    border-radius: 8px;
+}
+
+.confirm-statement label {
+    display: flex;
+    align-items: flex-start;
+    font-size: 1.1em;
+    line-height: 1.5;
+    color: var(--text-primary-dark);
+    cursor: pointer;
+    /* מבטל את הגדרת ה-flex: 1 שהוספתי בטעות */
+    flex: none !important; 
+    width: 100%;
+}
+
+.confirm-statement input[type="checkbox"] {
+    /* *** התיקון: איפוס סגנונות קלט כלליים לכפתור הצ'קבוקס *** */
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    min-height: 20px !important;
+    margin-top: 2px !important;
+    margin-left: 15px !important;
+    
+    /* מראה הצ'קבוקס */
+    border: 2px solid var(--accent-v2) !important;
+    border-radius: 4px !important;
+    
+    /* איפוס סגנונות שהרסו את המראה */
+    box-sizing: content-box !important;
+    background-color: white !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+/* קבוצת כפתורים (ביטול ושליחה) */
+.send-buttons-group {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color-light); 
+    margin-top: 40px;
+}
+
+.send-buttons-group button {
+    /* *** בסיס לכל הכפתורים: שקוף עם גבול דק *** */
+    background-color: transparent !important; 
+    padding: 15px 35px;
+    font-size: 1.2em;
+    font-weight: 700;
+    border-radius: 50px; 
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 48%; 
+    box-shadow: none !important;
+}
+
+/* כפתור "ביטול" - שקוף ומשני (גבול כהה) */
+.btn-cancel {
+    color: var(--text-secondary-dark) !important;
+    border: 2px solid var(--text-secondary-dark) !important; /* גבול אפור כהה */
+}
+
+.btn-cancel:hover {
+    background-color: var(--text-secondary-dark) !important;
+    color: white !important;
+}
+
+/* כפתור "שליחה סופית" - שקוף ודומיננטי (גבול טורקיז) */
+.btn-submit-final {
+    color: var(--accent-v2) !important;
+    border: 2px solid var(--accent-v2) !important; /* גבול בצבע הדגשה */
+}
+
+.btn-submit-final:hover:not(:disabled) {
+    background: var(--accent-v2) !important;
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 188, 212, 0.4); 
+}
+
+.btn-submit-final:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    border-color: var(--text-secondary-dark) !important;
+    color: var(--text-secondary-dark) !important;
+}
+
+/* ------------------------------------------- */
+/* 6. רספונסיביות */
+/* ------------------------------------------- */
+@media (max-width: 950px) {
+    .contenerForm > div {
+        max-width: 100% !important;
+    }
+    .currentChild form {
+        grid-template-columns: 1fr !important; 
+    }
+}
+@media (max-width: 600px) {
+    .contenerForm > div {
+        padding: 20px 15px !important;
+        margin: 20px 0 !important;
+    }
+    .btn-navigation-group .btn {
+        padding: 12px 25px !important;
+        font-size: 1.1em !important;
+    }
+}
+
+/* ========================================== */
+/* עיצוב עבור אזור הוספת האחים הדינמי */
+/* ========================================== */
+
+.siblings-section-wrapper {
+    grid-column: 1 / -1;
+    margin-top: 30px;
+    border-top: 2px dashed var(--accent-v2);
+    padding-top: 20px;
+}
+
+.siblings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.siblings-header h3 {
+    margin: 0;
+    color: var(--text-primary-dark);
+}
+
+.btn-add-sibling {
+    background-color: var(--accent-v2);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 188, 212, 0.3);
+}
+
+.btn-add-sibling:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 188, 212, 0.5);
+}
+
+.sibling-card {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    position: relative;
+    border: 1px solid var(--border-color-light);
+    transition: box-shadow 0.3s ease;
+}
+
+.sibling-card:hover {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.btn-remove-sibling {
+    position: absolute;
+    top: 15px;
+    left: 15px; /* צד שמאל כי האתר בעברית (RTL) */
+    background: none;
+    border: none;
+    color: #ff6b6b;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-remove-sibling:hover {
+    background-color: rgba(255, 107, 107, 0.1);
+    transform: scale(1.1);
+}
+
+.sibling-card-title {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-secondary-dark);
+}
+
+.sibling-inputs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+/* ========================================== */
+/* עיצוב אייקון הפח (SVG) */
+/* ========================================== */
+.trash-icon {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor; /* לוקח את הצבע מהכפתור שעוטף אותו */
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ========================================== */
+/* עיצוב אזור העלאת קבצים - גרסת פרימיום מודרנית */
+/* ========================================== */
+.file-upload-label {
+    display: flex;
+    flex-direction: column; /* מסדר את האייקון מעל הטקסט */
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px; /* יותר מרווח פנימי לתחושה יוקרתית */
+    background: linear-gradient(135deg, #f8f9fa 0%, #f1f3f5 100%);
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    color: #64748b;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* אפקט ריחוף כשהעכבר על אזור העלאת הקובץ */
+.file-upload-label:hover {
+    border-color: var(--accent-v2); 
+    background: rgba(0, 188, 212, 0.05); /* רקע טורקיז עדין מאוד */
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -5px rgba(0, 188, 212, 0.15);
+}
+
+/* מצב שגיאה */
+.file-upload-label.error {
+    border-color: #ff6b6b;
+    background: rgba(255, 107, 107, 0.05);
+}
+
+/* עיצוב מיוחד לאייקון ה-SVG החדש */
+.file-upload-icon-svg {
+    width: 45px;
+    height: 45px;
+    margin-bottom: 15px;
+    stroke: var(--accent-v2); /* צבע הטורקיז של האתר שלך */
+    transition: transform 0.3s ease;
+}
+
+/* האייקון קופץ קצת כשהעכבר על המסגרת */
+.file-upload-label:hover .file-upload-icon-svg {
+    transform: translateY(-5px) scale(1.05);
+}
+
+.file-upload-success-text {
+    color: #20c997; 
+    font-weight: 800;
+    font-size: 1.1em;
+}
+
+/* ========================================== */
+/* עיצוב לאייקון הטעינה (Spinner) בכפתורים */
+/* ========================================== */
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+.spinner-icon {
+    animation: spin 1s linear infinite;
+    width: 18px;
+    height: 18px;
+    margin-left: 8px; /* רווח בין האייקון לטקסט */
+}
+
+/* ========================================== */
+/* סימון שדות חובה - רק כוכבית (מינימליסטי ונקי) */
+/* ========================================== */
+
+.input-group {
+    position: relative;
+    margin-top: 15px; /* מרווח קטן כדי שלכוכבית יהיה מקום */
+}
+
+/* כוכבית מרחפת מעל הפינה הימנית של השדה */
+.input-group.required::before {
+    content: '*'; /* הנה - רק כוכבית, בלי מילים! */
+    color: #ef4444; /* אדום בולט ויוקרתי */
+    position: absolute;
+    right: 5px; /* צמוד לימין */
+    top: -16px; /* יושב בדיוק מעל הפינה של השדה */
+    font-size: 1.4em; /* קצת יותר גדול כדי שיהיה ברור לעין */
+    font-weight: bold;
+}
+
+/* עבור שדות שיש להם כותרת רגילה (כמו בהעלאת קבצים) */
+.required-star {
+    color: #ef4444;
+    font-weight: bold;
+    margin-right: 4px;
+}
+
+/* ========================================== */
+/* שדרוג שדות הבחירה (Select / Dropdown) למראה הייטק */
+/* ========================================== */
+
+/* אנחנו "דורסים" את העיצוב רק של ה-select כדי לתת לו חץ מותאם אישית */
+.currentChild select {
+    /* 1. מעלימים לחלוטין את החץ האפור והמכוער של הדפדפן */
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    
+    /* 2. מציירים חץ (SVG) מעוצב ונקי בצבע הטורקיז של האתר */
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bcd4' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    
+    /* 3. ממקמים את החץ בצד שמאל (כי אנחנו בעברית) במרכז הגובה */
+    background-position: left 15px center !important;
+    background-size: 16px !important;
+    
+    /* 4. מוודאים שהטקסט לא ידרוס את החץ החדש שלנו */
+    padding-left: 45px !important; 
+    cursor: pointer;
+}
+
+/* אפקט נעים כשמרחפים עם העכבר מעל השדה לפני שלוחצים */
+.currentChild select:hover {
+    border-color: var(--accent-v2) !important;
+    background-color: #faffff !important; /* רקע לבן-טורקיז עדין מאוד */
+    box-shadow: 0 4px 10px rgba(0, 188, 212, 0.08) !important;
+}

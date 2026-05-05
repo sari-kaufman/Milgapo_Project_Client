@@ -1,0 +1,204 @@
+/* הגדרת משתני CSS גלובליים (כדי לא להיות תלויים ב-Home.css) */
+:root {
+    --logo-background-color: #384252; 
+    --accent-v2: #00bcd4; 
+    --text-primary-dark: #2c3e50; 
+    --text-secondary-dark: #666666;
+}
+
+
+/* ------------------------------------------- */
+/* 1. הגדרת רקע (Pattern + Overlay) לדף הכניסה/הרשמה */
+/* ------------------------------------------- */
+
+.auth-page-wrapper {
+    /* הגדרות הרקע הכלליות - זהה ל-home-page-wrapper */
+    background-color: var(--logo-background-color);
+    min-height: 100vh;
+    width: 100%;
+    padding-top: 130px !important;
+    padding: 20px; /* מרווח קטן מהצדדים */
+    margin: 0;
+    
+    display: flex;
+    justify-content: center; /* ממקם את הכרטיס במרכז */
+    align-items: center; /* ממקם את הכרטיס במרכז אנכית */
+    
+    font-family: 'Assistant', 'Heebo', sans-serif;
+    direction: rtl;
+    position: relative; 
+    
+    /* Pattern מהלוגו */
+    background-image: url('../pic/Logo4.png'); /* ודא שהנתיב נכון */
+    background-repeat: repeat; 
+    background-size: 150px; 
+    overflow: auto; /* מאפשר גלילה אם הטופס ארוך */
+}
+
+/* שכבת Overlay שקופה ובהירה - מבהיר את הרקע הכהה */
+.auth-page-wrapper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.9); /* הבהרה חזקה */
+    z-index: 1; /* מוודא שהוא מתחת לטופס */
+}
+
+
+/* ------------------------------------------- */
+/* 2. עיצוב הכרטיס הלבן המרכזי (Card) */
+/* ------------------------------------------- */
+.auth-card {
+    background-color: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15); 
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    position: relative;
+    z-index: 3; /* *חיוני*: הטופס חייב להיות מעל ה-Overlay (z-index: 1) */
+}
+
+.auth-logo {
+    width: 180px;
+    margin-bottom: 25px;
+    height: auto;
+}
+
+.auth-title {
+    font-size: 2em;
+    font-weight: 700;
+    color: var(--text-primary-dark);
+    margin-bottom: 30px;
+}
+
+/* קבוצת קלט */
+.input-group {
+    margin-bottom: 20px;
+}
+
+/* שדות הקלט */
+.auth-input {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 1.1em;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    text-align: right;
+}
+
+.auth-input::placeholder {
+    color: #aaaaaa;
+    opacity: 1; 
+}
+
+.auth-input:focus {
+    border-color: var(--accent-v2);
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 188, 212, 0.5); 
+}
+
+/* אזור פעולות נוספות (כניסה) */
+.auth-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9em;
+    margin-bottom: 25px;
+    color: var(--text-secondary-dark);
+}
+
+.forgot-password {
+    color: var(--accent-v2);
+    text-decoration: none;
+    transition: opacity 0.3s;
+}
+
+.forgot-password:hover {
+    opacity: 0.8;
+}
+
+/* כפתור ראשי */
+.auth-button {
+    width: 100%;
+    background: var(--accent-v2);
+    color: white;
+    border: none;
+    padding: 15px 0;
+    font-size: 1.2em;
+    font-weight: 700;
+    border-radius: 50px; 
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(0, 188, 212, 0.4); 
+    margin-bottom: 20px;
+}
+
+.auth-button:hover {
+    background: #00a4b8;
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(0, 188, 212, 0.6);
+}
+
+/* אזור Footer (קישור להרשמה) */
+.auth-footer {
+    font-size: 1em;
+    color: var(--text-secondary-dark);
+}
+
+.register-link-button {
+    background: none;
+    border: none;
+    color: var(--accent-v2);
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    margin-right: 5px;
+    font-size: 1em;
+    transition: text-decoration 0.3s;
+    text-decoration: underline;
+}
+
+.register-link-button:hover {
+    color: #00a4b8;
+}
+
+/* רספונסיביות */
+@media (max-width: 500px) {
+    .auth-card {
+        padding: 30px 20px;
+    }
+    .auth-title {
+        font-size: 1.8em;
+    }
+}
+/* ------------------------------------------- */
+/* 3. עיצוב שגיאות טופס */
+/* ------------------------------------------- */
+
+/* הודעת שגיאה קטנה מתחת לשדה */
+.error-message {
+    color: #ff3860; /* אדום ברור */
+    font-size: 0.85em;
+    margin-top: 5px;
+    text-align: right;
+    padding: 0 5px;
+    font-weight: 500;
+}
+
+/* הדגשת שדה הקלט שיש בו שגיאה */
+.auth-input.input-error {
+    border-color: #ff3860; /* גבול אדום */
+    box-shadow: 0 0 5px rgba(255, 56, 96, 0.4); 
+}
+
+.auth-input.input-error:focus {
+     border-color: #ff3860;
+     box-shadow: 0 0 5px rgba(255, 56, 96, 0.6); 
+}

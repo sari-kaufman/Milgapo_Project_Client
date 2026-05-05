@@ -1,0 +1,416 @@
+/* הגדרת משתני CSS (מומלץ לוודא שהם מוגדרים ב-CSS גלובלי) */
+:root {
+    --accent-v2: #00bcd4; /* טורקיז */
+    --text-primary-dark: #2c3e50; /* כחול כהה (כמו טקסט/כפתורים) */
+    --logo-background-color: #384252; /* רקע הלוגו הכהה */
+    --nav-bg-light: #ffffff; /* רקע ניווט בהיר (לבן) */
+    --nav-height: 70px; /* גובה ה-Nav */
+    --border-color-light: #e0e0e0;
+}
+
+/* ------------------------------------------- */
+/* 1. מבנה כללי ומיכל עוטף (Fixed + White Transparent) */
+/* ------------------------------------------- */
+.navbar {
+    /* *** תיקון 1: סרגל דבוק למעלה (Fixed) *** */
+    position: fixed; 
+    top: 0;
+    
+    /* *** תיקון 2: רקע לבן שקוף הרבה יותר (0.8) *** */
+    background-color: rgba(255, 255, 255, 0.5); 
+    
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); 
+    
+    height: var(--nav-height);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    z-index: 1000; 
+    font-family: 'Assistant', 'Heebo', sans-serif;
+    border-bottom: 1px solid var(--border-color-light); 
+}
+
+/*.navbar {
+    position: fixed; 
+    top: 0;
+    
+    /* *** תיקון: רקע לבן שקוף במיוחד (0.6) - ייתן גוון עדין מאד ויחשוף את הרקע *** */
+/*   background-color: rgba(255, 255, 255, 0.6); 
+    
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* צל עדין עוד יותר */
+    
+/*    height: var(--nav-height);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    z-index: 1000; 
+    font-family: 'Assistant', 'Heebo', sans-serif;
+    /* הגבול התחתון נשמר כדי להבליט מעט את הסרגל */
+/*    border-bottom: 1px solid rgba(0, 0, 0, 0.1); 
+}*/
+
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px; 
+    height: 100%;
+    padding: 0 20px;
+    direction: rtl; 
+}
+
+/* ------------------------------------------- */
+/* 2. לוגו ואזור ימין */
+/* ------------------------------------------- */
+.nav-logo {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    text-decoration: none;
+    transition: opacity 0.3s;
+}
+
+.nav-logo:hover {
+    opacity: 0.8;
+}
+
+.nav-logo-img {
+    height: 70px; 
+    width: auto;
+}
+
+/* ------------------------------------------- */
+/* 3. תפריט ואזור שמאל (קישורי ניווט - כהה על לבן) */
+/* ------------------------------------------- */
+.nav-menu {
+    display: flex;
+    list-style: none; 
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+.nav-item {
+    height: 100%;
+    margin: 0 10px;
+    display: flex;
+    align-items: center;
+}
+
+.nav-link {
+    /* קישורים כהים על רקע לבן */
+    color: var(--text-primary-dark); 
+    text-decoration: none;
+    padding: 10px 12px;
+    font-size: 1em;
+    font-weight: 600;
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+    border-bottom: 3px solid transparent; 
+}
+
+/* אפקט ריחוף על קישור (קו תחתון טורקיז) */
+.nav-link:hover {
+    color: var(--accent-v2);
+    border-bottom: 3px solid var(--accent-v2);
+}
+
+/* ------------------------------------------- */
+/* 4. אזור משתמש וכפתורי פעולה */
+/* ------------------------------------------- */
+
+.user-info {
+    color: var(--text-primary-dark);
+    font-weight: 700;
+    font-size: 1.1em;
+    margin-right: 20px;
+}
+
+/* כפתור כניסה/הרשמה (Nav-btn - CTA ראשי, טורקיז) */
+.nav-link.nav-btn {
+    background-color: var(--accent-v2); 
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    margin-right: 15px;
+    font-weight: 700;
+    border: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 10px rgba(0, 188, 212, 0.4); 
+}
+
+.nav-link.nav-btn:hover {
+    background-color: #00a4b8;
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 15px rgba(0, 188, 212, 0.6);
+    border-bottom: 3px solid transparent; 
+}
+
+/* כפתור יציאה (Nav-btn-logout - משני) */
+.nav-btn-logout {
+    background-color: #f0f0f0;
+    color: var(--text-primary-dark);
+    border: 1px solid var(--border-color-light);
+    padding: 8px 18px;
+    border-radius: 50px; 
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1em;
+    transition: all 0.3s ease;
+}
+
+.nav-btn-logout:hover {
+    background-color: #e0e0e0;
+}
+
+/* קישור מנהל (בולט יותר) */
+.nav-link.admin {
+    color: #dc3545; 
+    border-bottom: 3px solid #dc3545;
+}
+.nav-link.admin:hover {
+    color: white;
+    background-color: #dc3545;
+    padding: 10px 12px;
+    border-radius: 5px;
+    border-bottom: 3px solid transparent;
+}
+
+
+/* ------------------------------------------- */
+/* 5. רספונסיביות */
+/* ------------------------------------------- */
+@media (max-width: 1050px) {
+    .nav-item {
+        margin: 0 5px;
+    }
+    .nav-link, .nav-btn-logout {
+        font-size: 0.9em;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-menu {
+        flex-wrap: wrap; 
+        justify-content: flex-end; 
+    }
+}
+
+/* --- הוספה: עיצוב עיגול שם המשתמש --- */
+.user-avatar-circle {
+    width: 40px;
+    height: 40px;
+    background-color: var(--accent-v2); /* צבע טורקיז מהמשתנים שלך */
+    color: white;
+    border-radius: 50%; /* יוצר עיגול מושלם */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1.2em;
+    margin-right: 15px;
+    box-shadow: 0 2px 8px rgba(0, 188, 212, 0.3);
+    border: 2px solid white; /* מסגרת עדינה להבלטה */
+    cursor: default;
+    transition: transform 0.3s ease;
+}
+
+.user-avatar-circle:hover {
+    transform: scale(1.1); /* אפקט הגדלה קטן בריחוף */
+}
+
+/* התאמה למובייל אם צריך */
+@media (max-width: 768px) {
+    .user-avatar-circle {
+        width: 35px;
+        height: 35px;
+        font-size: 1em;
+    }
+}
+
+/* ========================================== */
+/* כפתור מצב לילה (שמש / ירח)                 */
+/* ========================================== */
+.dark-mode-toggle {
+    background: transparent !important;
+    border: none !important;
+    color: var(--text-primary-dark) !important;
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    box-shadow: none !important;
+}
+
+.dark-mode-toggle:hover {
+    background-color: rgba(0, 188, 212, 0.1) !important;
+    transform: scale(1.1);
+}
+
+.sun-icon, .moon-icon {
+    width: 22px;
+    height: 22px;
+}
+
+/* ========================================== */
+/* כפתור מצב לילה (שמש / ירח)                 */
+/* ========================================== */
+.dark-mode-toggle {
+    background: transparent !important;
+    border: none !important;
+    color: var(--text-primary-dark);
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: none !important;
+}
+
+/* צבע האייקון (השמש) במצב לילה */
+body.dark-theme .dark-mode-toggle {
+    color: #f8fafc !important; 
+}
+
+/* ========================================== */
+/* הגדרות צבעים למצב לילה - התיקון הסופי      */
+/* ========================================== */
+body.dark-theme {
+    --text-primary-dark: #f8fafc !important;
+    --text-secondary-dark: #cbd5e1 !important;
+}
+
+/* 1. רקעים של כל האתר (העלמת הלובן המסנוור לחלוטין) */
+body.dark-theme,
+body.dark-theme .app-view-wrapper::before,
+body.dark-theme .auth-page-wrapper::before,
+body.dark-theme .contenerForm::before {
+    background-color: rgba(15, 23, 42, 0.96) !important;
+}
+
+/* 2. סרגל הניווט (העלמת השקיפות הלבנה) */
+body.dark-theme .navbar {
+    background-color: #1e293b !important;
+    border-bottom: 1px solid #334155 !important;
+}
+body.dark-theme .navbar .nav-link,
+body.dark-theme .navbar .nav-logo {
+    color: #f8fafc !important;
+}
+
+/* 3. כרטיסיות ראשיות, ואיפוס צבע "המלבנים האפורים" הפנימיים בטופס */
+body.dark-theme .view-card,
+body.dark-theme .auth-card,
+body.dark-theme .status-page-card,
+body.dark-theme .personal_details,
+body.dark-theme .divSchool,
+body.dark-theme .divBankDetails,
+body.dark-theme .School_details_all_div {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 4. שדות הקלט (אינפוטים) */
+body.dark-theme input,
+body.dark-theme select,
+body.dark-theme .search-input-wrapper {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    border-color: #334155 !important;
+}
+
+/* 5. אזור העלאת הקבצים (הפיכה לכהה) */
+body.dark-theme .file-upload-label {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+}
+
+/* 6. הודעות קופצות (SweetAlert) - שינוי צבע בלבד, ללא מגע באנימציית הרעידה! */
+body.dark-theme .swal-modal {
+    background-color: #1e293b !important;
+    border: 1px solid #334155 !important;
+}
+body.dark-theme .swal-title,
+body.dark-theme .swal-text {
+    color: #f8fafc !important;
+}
+
+/* 7. טבלאות מנהל וסינון מתקדם */
+body.dark-theme .requests-table thead,
+body.dark-theme .details-section,
+body.dark-theme .filter-premium-container {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+}
+body.dark-theme .requests-table tbody tr {
+    background-color: #1e293b !important;
+}
+body.dark-theme .requests-table tbody tr:hover {
+    background-color: #334155 !important;
+}
+body.dark-theme .requests-table td {
+    border-bottom-color: #334155 !important;
+    color: #cbd5e1 !important;
+}
+
+/* 8. לוגו מילגפו (מעטפת לבנה כדי שייראה ברור על הרקע החשוך) */
+body.dark-theme .auth-logo {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    padding: 10px 15px !important;
+    border-radius: 8px !important;
+}
+
+/* ========================================== */
+/* 1. תיקון המספרים בסרגל ההתקדמות בטופס      */
+/* ========================================== */
+/* צובע את העיגולים הלא-פעילים לכהה ואת המספר ללבן */
+body.dark-theme .selectForm .select {
+    background-color: #1e293b !important; 
+    color: #f8fafc !important; 
+    border: 2px solid #334155 !important;
+}
+
+/* מוודא שהעיגול הפעיל נשאר טורקיז בולט */
+body.dark-theme .selectForm .select.active {
+    background-color: var(--accent-v2) !important; 
+    color: #ffffff !important;
+    border-color: var(--accent-v2) !important;
+}
+
+/* הקו המחבר בין העיגולים */
+body.dark-theme .selectForm::before {
+    background-color: #334155 !important; 
+}
+
+
+/* ========================================== */
+/* 2. תיקון דף הבית (העלמת הלובן והבלטת הטקסט)*/
+/* ========================================== */
+/* תופס כל עטיפה אפשרית של דף הבית (גם אם אין לה קלאס מיוחד) והופך אותה לכהה */
+body.dark-theme #root > div,
+body.dark-theme [class*="home"],
+body.dark-theme [class*="Home"],
+body.dark-theme [class*="container"]::before,
+body.dark-theme [class*="wrapper"]::before {
+    background-color: rgba(15, 23, 42, 0.96) !important;
+}
+
+/* מוודא שכל הטקסטים בדף הבית (כותרות ופסקאות) יהיו לבנים וקריאים על החושך */
+/* (הוספתי החרגה לשגיאות כדי שהן יישארו באדום ולא יהפכו ללבן בטעות) */
+body.dark-theme h1, 
+body.dark-theme h2, 
+body.dark-theme h3, 
+body.dark-theme p:not(.error-message),
+body.dark-theme span:not(.required-star) {
+    color: #f8fafc !important;
+}
